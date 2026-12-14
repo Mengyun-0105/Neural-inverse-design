@@ -31,7 +31,7 @@ def _setup():
     cfg.imag_max_eps = 1.0
 
     cfg.type = "regression"
-    cfg.iterations = 10 # 3 mw changed  # Set number of training iterations (that is forward model evaluations) to perform
+    cfg.iterations = 3  # Set number of training iterations (that is forward model evaluations) to perform
 
     return cfg
 
@@ -40,6 +40,10 @@ def test_rcwa_training():
     """Tests the training with RCWA."""
     cfg = _setup()
     cfg.solver = "TRCWA"
+    
+    # Allow initial training loss fluctuations to settle. mw
+    cfg.iterations = 10  # Increase iterations to allow for settling, mw
+       
     run_training(cfg)
     # Should have at least learned something
     assert cfg.results.loss_log[-1] < 0.3
