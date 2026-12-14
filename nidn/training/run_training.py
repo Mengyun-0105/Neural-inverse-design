@@ -62,7 +62,7 @@ def _init_training(run_cfg: DotMap):
     # Initialize some utility
     optimizer = torch.optim.Adam(run_cfg.model.parameters(), lr=run_cfg.learning_rate)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, factor=0.66, patience=500, min_lr=1e-6, verbose=True
+        optimizer, factor=0.66, patience=500, min_lr=1e-6
     )
 
     return run_cfg, optimizer, scheduler
