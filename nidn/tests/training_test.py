@@ -31,7 +31,7 @@ def _setup():
     cfg.imag_max_eps = 1.0
 
     cfg.type = "regression"
-    cfg.iterations = 3  # Set number of training iterations (that is forward model evaluations) to perform
+    cfg.iterations = 10 # 3 mw changed  # Set number of training iterations (that is forward model evaluations) to perform
 
     return cfg
 
