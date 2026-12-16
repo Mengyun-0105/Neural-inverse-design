@@ -148,3 +148,86 @@ Each figure contains reflectance, transmittance and absorptance spectra calculat
 The original FDTD–RCWA–TMM comparison notebook was successfully executed using the modern NIDN environment. All three material comparison figures were generated without modifying the electromagnetic solvers.
 
 Further numerical assessment and solver improvements are deferred until the original paper reproduction experiments have been completed.
+
+---
+
+## Experiment 03 — FDTD Ground-truth Generation and Original FDTD Validation
+
+**Date:** 16 December 2026
+
+**Notebook:** `notebooks/Paper Results/Supplementary - Ground-truth Data Generation FDTD.ipynb`
+
+### Ground-truth generation
+
+| Parameter | Single-layer experiment | Three-layer experiment |
+|---|---|---|
+| Materials | TiO₂ | TiO₂ / Ge / Ta₂O₅ |
+| Nominal layer thickness | 380 nm | 100 nm each |
+| Wavelength range | 300–900 nm | 800–1500 nm |
+| Spectral samples | 100 | 16 |
+| Minimum grid resolution | 100 | 10 |
+| FDTD timesteps | 2000 | 400 |
+| Source | Continuous line | Continuous line |
+| Execution device | CPU | CPU |
+
+Both ground-truth reflection and transmission spectra were successfully generated.
+
+The single-layer spectrum calculation and plotting took 6 minutes and 56.9 seconds.
+
+### Spatial discretisation observation
+
+For the three-layer experiment:
+
+- Effective grid scaling: 12.5
+- Spatial grid spacing: 80 nm
+- Nominal grid cells per layer: 1.25
+
+The original FDTD implementation reported that the thickness of layer 1 was adjusted from 100 nm to 80 nm due to spatial discretisation.
+
+This represents a 20% thickness deviation for the reported layer. The complete discretised stack geometry remains to be verified.
+
+The original simulation parameters were retained.
+
+### Supplementary Figure A.4 — Original FDTD versus NIDN FDTD
+
+| Parameter | Value |
+|---|---|
+| Material | TiO₂ |
+| Layer thickness | 300 nm |
+| Wavelength | 1000 nm |
+| Grid spacing | 100 nm |
+| FDTD timesteps | 400 |
+| Standalone FDTD version | 0.3.5 |
+| PyTorch | 2.7.1+cu128 |
+| Execution device | CPU |
+
+### Numerical reproduction results
+
+| Metric | Value |
+|---|---:|
+| Published MAE | 6.88e-07 |
+| Reproduced MAE | 6.8809e-07 |
+| Approximate absolute difference | 9e-11 |
+| Approximate relative difference | 0.0131% |
+
+The reproduced MAE agrees with all three significant figures reported in the Supplementary Information.
+
+### Notebook compatibility correction
+
+The original notebook directly calls `init_fdtd()` without initialising `cfg.FDTD_grid_scaling`.
+
+The existing NIDN `_compute_fdtd_grid_scaling(cfg)` function was called explicitly before grid initialisation.
+
+No electromagnetic solver code or physical configuration parameters were modified.
+
+### Additional observations
+
+The original relative error plotting expression divides the absolute signal difference by the signed reference signal. This may produce negative relative errors or singularities near zero crossings.
+
+The original MAE calculation is unaffected.
+
+### Conclusion
+
+Supplementary Figure A.4 has been successfully reproduced. Together with the previous RCWA validation experiments, all three supplementary solver comparison MAE values have now been closely reproduced.
+
+Agreement between the newly generated ground-truth spectra and the original inverse design targets remains to be assessed. Numerical convergence studies and solver improvements are deferred until after paper reproduction.
